@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Espuela - Menú Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafaf7;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Patrón de damero andaluz para detalles de diseño */
+        .damero-pattern {
+            background-image: 
+                linear-gradient(45deg, #171717 25%, transparent 25%), 
+                linear-gradient(-45deg, #171717 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #171717 75%), 
+                linear-gradient(-45deg, transparent 75%, #171717 75%);
+            background-size: 14px 14px;
+            background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+            opacity: 0.05;
+        }
+        /* Estilo de scroll horizontal para categorías */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-neutral-800 pb-16">
+
+    <!-- Cabecera con Logo Elegante y Selector de Idiomas -->
+    <header class="relative bg-neutral-950 text-white overflow-hidden shadow-lg border-b-4 border-[#b79412]">
+        <!-- Fondo Damero Andaluz Tenue -->
+        <div class="absolute inset-0 damero-pattern pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/70 via-neutral-950 to-neutral-950"></div>
+        
+        <!-- Selector de Idiomas -->
+        <div class="relative z-10 flex justify-between items-center px-4 pt-4 text-xs">
+            <span class="flex items-center gap-1 text-neutral-400 font-medium">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#b79412]"></i> Sevilla, España
+            </span>
+            <div class="flex gap-1 bg-neutral-900 p-1 rounded-full border border-neutral-800 shadow-inner">
+                <button onclick="changeLanguage('es')" id="btn-es" class="lang-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-emerald-800 text-white">ES 🇪🇸</button>
+                <button onclick="changeLanguage('en')" id="btn-en" class="lang-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all text-neutral-400 hover:text-white">EN 🇬🇧</button>
+                <button onclick="changeLanguage('fr')" id="btn-fr" class="lang-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all text-neutral-400 hover:text-white">FR 🇫🇷</button>
+                <button onclick="changeLanguage('it')" id="btn-it" class="lang-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all text-neutral-400 hover:text-white">IT 🇮🇹</button>
+            </div>
+        </div>
+
+        <!-- Logo de La Espuela -->
+        <div class="relative z-10 px-6 pt-6 pb-8 flex flex-col items-center text-center">
+            <div class="mb-3 relative">
+                <div class="w-16 h-16 rounded-full border-2 border-[#b79412] flex items-center justify-center bg-neutral-900/50 backdrop-blur-sm">
+                    <svg class="w-10 h-10 text-[#b79412]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25,60 C25,35 75,35 75,60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M50,20 L53,28 L61,25 L56,32 L63,37 L55,39 L50,47 L45,39 L37,37 L44,32 L39,25 L47,28 Z" fill="currentColor"/>
+                        <line x1="50" y1="35" x2="50" y2="50" stroke="currentColor" stroke-width="6"/>
+                        <path d="M20,60 L15,75 M80,60 L85,75" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="absolute -top-1 -right-1 text-xs text-[#b79412]">✦</span>
+                <span class="absolute -bottom-1 -left-1 text-xs text-[#b79412]">✦</span>
+            </div>
+
+            <h1 class="text-4xl font-bold tracking-widest text-[#b79412] uppercase serif">La Espuela</h1>
+            <div class="flex items-center gap-3 my-1">
+                <span class="h-[1px] w-8 bg-[#b79412]/50"></span>
+                <p class="text-xs tracking-[0.2em] text-neutral-300 uppercase" id="header-subtitle">Desayunos y Tapas</p>
+                <span class="h-[1px] w-8 bg-[#b79412]/50"></span>
+            </div>
+            <p class="text-[11px] text-neutral-400 mt-1 italic max-w-xs mx-auto" id="header-slogan">Sabor tradicional andaluz desde el corazón del barrio.</p>
+        </div>
+    </header>
+
+    <!-- Buscador y Selector de Categorías Fijo -->
+    <div class="sticky top-0 z-40 bg-[#fafaf7]/95 backdrop-blur-md border-b border-neutral-200 shadow-sm py-3 px-4">
+        <div class="relative max-w-md mx-auto mb-3">
+            <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400"></i>
+            <input 
+                type="text" 
+                id="searchInput" 
+                onkeyup="filterItems()" 
+                placeholder="Buscar plato, desayuno o merienda..." 
+                class="w-full pl-10 pr-4 py-2.5 text-sm bg-neutral-100 focus:bg-white rounded-xl border-none focus:ring-2 focus:ring-emerald-800 transition-all text-neutral-800 outline-none"
+            >
+        </div>
+
+        <!-- Filtros de categoría horizontales -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-1 max-w-md mx-auto">
+            <button onclick="selectCategory('all')" id="cat-all" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-emerald-800 text-white shadow-sm">
+                Todos
+            </button>
+            <button onclick="selectCategory('desayunos')" id="cat-desayunos" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🍳 Desayunos
+            </button>
+            <button onclick="selectCategory('meriendas')" id="cat-meriendas" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                ☕ Meriendas
+            </button>
+            <button onclick="selectCategory('chacinas')" id="cat-chacinas" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🥓 Chacinas
+            </button>
+            <button onclick="selectCategory('tapas')" id="cat-tapas" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🍢 Fríos y Tapas
+            </button>
+            <button onclick="selectCategory('montaditos')" id="cat-montaditos" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🥖 Montaditos
+            </button>
+            <button onclick="selectCategory('guisos')" id="cat-guisos" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🥘 Guisos
+            </button>
+            <button onclick="selectCategory('bebidas')" id="cat-bebidas" class="category-btn px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all bg-neutral-100 text-neutral-600 hover:bg-neutral-200">
+                🍷 Bebidas e Infusiones
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal de la Carta -->
+    <main class="max-w-md mx-auto px-4 mt-6">
+        
+        <!-- Aviso de IVA y Alérgenos -->
+        <div class="flex justify-between items-center text-[11px] text-neutral-500 mb-6 bg-amber-50/60 border border-amber-200/50 p-3 rounded-xl">
+            <span class="flex items-center gap-1"><i data-lucide="info" class="w-3.5 h-3.5 text-[#b79412]"></i> <span id="label-iva">Precios con IVA incluido</span></span>
+            <span class="flex items-center gap-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-neutral-400"></i> <span id="label-allergen">Consulte alérgenos</span></span>
+        </div>
+
+        <!-- SECCIÓN RECOMENDADOS (Pack Desayuno) -->
+        <div id="promoPackSection" class="mb-8 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-[#b79412]/30 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+            <div class="absolute -right-3 -top-3 bg-[#b79412] text-white text-[9px] font-extrabold uppercase px-6 py-2 rotate-12 tracking-wider shadow">
+                Recomendado
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="text-lg">✨</span>
+                <h3 class="text-sm font-bold text-[#96770e] uppercase tracking-wider" id="pack-title">Desayuno Andaluz Estrella</h3>
+            </div>
+            <p class="text-xs text-neutral-600 font-medium leading-relaxed" id="pack-items">
+                • Media tostada de Jamón Ibérico de Bellota<br>
+                • Zumo de Naranja Natural recién exprimido<br>
+                • Café o Infusión de la casa
+            </p>
+            <div class="mt-4 flex justify-between items-baseline">
+                <span class="text-[10px] text-neutral-400 italic" id="pack-slogan">El auténtico sabor de Sevilla para empezar el día</span>
+                <span class="text-xl font-black text-emerald-900">7.70 €</span>
+            </div>
+        </div>
+
+        <!-- Generación Dinámica del Menú por JavaScript -->
+        <div id="menuContainer" class="space-y-10"></div>
+
+    </main>
+
+    <script>
+        // Variables de Estado
+        let currentLang = 'es';
+        let activeCategory = 'all';
+
+        // Inicializar Iconos Lucide al inicio
+        document.addEventListener("DOMContentLoaded", function() {
+            lucide.createIcons();
+            renderMenu();
+        });
+
+        // Traducciones Generales
+        const staticTranslations = {
+            es: {
+                subtitle: "Desayunos y Tapas",
+                slogan: "Sabor tradicional andaluz desde el corazón del barrio.",
+                searchPlaceholder: "Buscar plato, desayuno o merienda...",
+                labelIva: "Precios con IVA incluido",
+                labelAllergen: "Consulte alérgenos",
+                footerHours: "Abierto todos los días de 8:00 a 24:00",
+                cats: {
+                    all: "Todos",
+                    desayunos: "🍳 Desayunos",
+                    meriendas: "☕ Meriendas",
+                    chacinas: "🥓 Chacinas",
+                    tapas: "🍢 Fríos y Tapas",
+                    montaditos: "🥖 Montaditos",
+                    guisos: "🥘 Guisos",
+                    bebidas: "🍷 Bebidas"
+                },
+                tapa: "Tapa",
+                media: "Media",
+                plato: "Plato",
+                molletes: "Variedades de Pan",
+                mediaP: "Media",
+                enteraP: "Entera",
+                semillaP: "Semilla",
+                croissantP: "Croissant",
+                packTitle: "Desayuno Andaluz Estrella",
+                packItems: "• Media tostada de Jamón Ibérico de Bellota<br>• Zumo de Naranja Natural recién exprimido<br>• Café o Infusión de la casa",
+                packSlogan: "El auténtico sabor de Sevilla para empezar el día",
+                chacinaSubtitle: "Toda nuestra chacina es 100% ibérica de primera calidad"
+            },
+            en: {
+                subtitle: "Breakfasts & Tapas",
+                slogan: "Traditional Andalusian flavor from the heart of town.",
+                searchPlaceholder: "Search dish, breakfast or afternoon snack...",
+                labelIva: "VAT included in all prices",
+                labelAllergen: "Ask about food allergens",
+                footerHours: "Open daily from 8:00 to 00:00",
+                cats: {
+                    all: "All",
+                    desayunos: "🍳 Breakfast",
+                    meriendas: "☕ Meriendas",
+                    chacinas: "🥓 Cured Meats",
+                    tapas: "🍢 Cold Tapas",
+                    montaditos: "🥖 Small Sandwiches",
+                    guisos: "🥘 Warm Stews",
+                    bebidas: "🍷 Drinks"
+                },
+                tapa: "Tapa",
+                media: "Half",
+                plato: "Plate",
+                molletes: "Bread Options",
+                mediaP: "Half",
+                enteraP: "Whole",
+                semillaP: "Seed Bread",
+                croissantP: "Croissant",
+                packTitle: "Signature Andalusian Breakfast",
+                packItems: "• Half toast with Acorn-fed Iberian Ham<br>• Freshly squeezed Orange Juice<br>• Coffee or Hot Tea",
+                packSlogan: "The authentic Seville taste to start your day",
+                chacinaSubtitle: "All of our cured meats are 100% premium quality Iberian pork"
+            },
+            fr: {
+                subtitle: "Petits Déjeuners & Tapas",
+                slogan: "Saveur traditionnelle andalouse au cœur de la ville.",
+                searchPlaceholder: "Rechercher un plat, petit-déjeuner ou goûter...",
+                labelIva: "TVA comprise",
+                labelAllergen: "Consulter pour les allergènes",
+                footerHours: "Ouvert tous les jours de 8:00 à minuit",
+                cats: {
+                    all: "Tout",
+                    desayunos: "🍳 P. Déjeuner",
+                    meriendas: "☕ Goûter",
+                    chacinas: "🥓 Charcuterie",
+                    tapas: "🍢 Tapas Froides",
+                    montaditos: "🥖 Sandwichs",
+                    guisos: "🥘 Ragoûts",
+                    bebidas: "🍷 Boissons"
+                },
+                tapa: "Tapa",
+                media: "Demi-Port.",
+                plato: "Assiette",
+                molletes: "Options de Pain",
+                mediaP: "Demi",
+                enteraP: "Entier",
+                semillaP: "Céréales",
+                croissantP: "Croissant",
+                packTitle: "Petit-Déjeuner Andalou Signature",
+                packItems: "• Demi-tartine de Jambon Ibérique de Bellota<br>• Jus d'Orange Frais pressé<br>• Café ou Infusion de la maison",
+                packSlogan: "Le goût authentique de Séville pour bien démarrer",
+                chacinaSubtitle: "Toutes nos charcuteries sont 100% de porc ibérique de qualité supérieure"
+            },
+            it: {
+                subtitle: "Colazioni & Tapas",
+                slogan: "Sapore tradizionale andaluso nel cuore della città.",
+                searchPlaceholder: "Cerca piatto, colazione o merenda...",
+                labelIva: "Tasse incluse",
+                labelAllergen: "Consultare gli allergeni",
+                footerHours: "Aperto tutti i giorni dalle 8:00 alle 24:00",
+                cats: {
+                    all: "Tutti",
+                    desayunos: "🍳 Colazione",
+                    meriendas: "☕ Merenda",
+                    chacinas: "🥓 Salumi",
+                    tapas: "🍢 Antipasti Freddi",
+                    montaditos: "🥖 Spuntini/Panini",
+                    guisos: "🥘 Stufati Caldi",
+                    bebidas: "🍷 Bevande"
+                },
+                tapa: "Tapa",
+                media: "Porz. Media",
+                plato: "Piatto",
+                molletes: "Tipi di Pane",
+                mediaP: "Metà",
+                enteraP: "Intero",
+                semillaP: "Cereali",
+                croissantP: "Croissant",
+                packTitle: "Colazione Andalusa Speciale",
+                packItems: "• Metà bruschetta con Prosciutto Iberico di Ghianda<br>• Spremuta d'Arancia Naturale fresca<br>• Caffè o Infuso della casa",
+                packSlogan: "Il sapore autentico di Siviglia per iniziare la giornata",
+                chacinaSubtitle: "Tutti i nostri salumi sono 100% di puro maiale iberico premium"
+            }
+        };
+
+        // Base de Datos de la Carta de Precios Meticulosa y Corregida (image_46646a.jpg + peticiones)
+        const menuDatabase = {
+            desayunos: {
+                title: { es: "Desayuno & Merienda", en: "Breakfast & Afternoon Snack", fr: "Petit-Déjeuner & Goûter", it: "Colazione & Merenda" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Café Solo / Espresso / Cortado", en: "Espresso / Short Macchiato", fr: "Café Simple / Expresso / Macchiato", it: "Caffè Espresso / Macchiato" },
+                        price: 1.80
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Café con Leche / Americano", en: "White Coffee / Americano", fr: "Café au Lait / Allongé", it: "Caffellatte / Caffè Americano" },
+                        price: 1.80
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Café Doble / Café Bombón", en: "Double Coffee / Sweet Milk Coffee", fr: "Café Double / Café au Lait Sucré", it: "Caffè Doppio / Caffè con latte condensato" },
+                        price: 2.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Café Capuccino", en: "Cappuccino", fr: "Cappuccino", it: "Cappuccino" },
+                        price: 3.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Café Carajillo", en: "Carajillo (Coffee with Brandy)", fr: "Carajillo (Café au Cognac)", it: "Caffè Corretto" },
+                        price: 3.00,
+                        detail: { es: "Premium: 3.50 €", en: "Premium: 3.50 €", fr: "Premium: 3.50 €", it: "Premium: 3.50 €" }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Té / Infusión", en: "Hot Tea / Herbal Tea", fr: "Thé / Infusion", it: "Tè / Infuso" },
+                        price: 1.80
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Vaso de Leche (normal)", en: "Glass of Milk (Regular)", fr: "Verre de Lait (Normal)", it: "Bicchiere di Latte (Normale)" },
+                        price: 1.20
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Cola-Cao", en: "Hot Cocoa (Cola-Cao)", fr: "Chocolat Chaud Rapide", it: "Cioccolata in Tazza (Cola-Cao)" },
+                        price: 2.20
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Chocolate Caliente", en: "Thick Hot Chocolate", fr: "Vrai Chocolat Chaud", it: "Cioccolata Calda Densa" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Batido de Sabores", en: "Milkshake", fr: "Milkshake", it: "Frullato" },
+                        price: 2.20
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Zumo de Botella", en: "Bottled Fruit Juice", fr: "Jus de Fruit en Bouteille", it: "Succo di Frutta in Bottiglia" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Zumo de Naranja Natural", en: "Freshly Squeezed Orange Juice", fr: "Jus d'Orange Pressé", it: "Spremuta d'Arancia Naturale" },
+                        price: 3.00
+                    },
+                    // Tostadas de la casa
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Aceite de Oliva", en: "Toast with Olive Oil", fr: "Tartine à l'Huile d'Olive", it: "Bruschetta con Olio d'Oliva" },
+                        prices: [1.60, 2.10, 2.40, 2.50]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Mantequilla", en: "Toast with Butter", fr: "Tartine au Beurre", it: "Bruschetta con Burro" },
+                        prices: [1.40, 1.90, 2.20, 2.30]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Tomate", en: "Toast with Tomato", fr: "Tartine à la Tomate", it: "Bruschetta con Pomodoro" },
+                        prices: [1.60, 2.10, 2.40, 2.30]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Mermelada", en: "Toast with Jam", fr: "Tartine à la Confiture", it: "Bruschetta con Confettura" },
+                        prices: [1.40, 1.90, 2.20, 2.30]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Miel de Abeja", en: "Toast with Honey", fr: "Tartine au Miel", it: "Bruschetta con Miele" },
+                        prices: [1.60, 2.10, 2.40, 2.50]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Nocilla (Nutella)", en: "Toast with Chocolate Spread", fr: "Tartine à la Pâte à Tartiner", it: "Bruschetta con Crema al Cioccolato" },
+                        prices: [2.10, 2.60, 2.90, 3.00]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Queso Loncha", en: "Toast with Sliced Cheese", fr: "Tartine au Fromage en Tranches", it: "Bruschetta con Formaggio a Fette" },
+                        prices: [1.60, 2.10, 2.40, 2.50]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Paté", en: "Toast with Paté", fr: "Tartine au Pâté", it: "Bruschetta con Paté" },
+                        prices: [2.10, 2.60, 2.90, 3.00]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Jamón York", en: "Toast with York Ham", fr: "Tartine au Jambon Blanc", it: "Bruschetta con Prosciutto Cotto" },
+                        prices: [2.30, 2.80, 3.10, 3.20]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Pavo", en: "Toast with Sliced Turkey", fr: "Tartine à la Dinde", it: "Bruschetta con Fesa di Tacchino" },
+                        prices: [2.30, 2.80, 3.10, 3.20]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Manteca Zurrapa / Colorá", en: "Toast with Traditional Pork Spread", fr: "Tartine au Rillettes Andalouses", it: "Bruschetta con Strutto Andaluso Saporito" },
+                        prices: [2.10, 2.60, 2.90, 3.00],
+                        desc: {
+                            es: "Zurrapa: lomo de cerdo cocinado en manteca de cerdo y deshilachado. Colorá: manteca roja con pimentón dulce.",
+                            en: "Zurrapa: shredded pork loin cooked in lard. Colorá: seasoned red lard with sweet paprika.",
+                            fr: "Zurrapa: effiloché de porc confit au saindoux. Colorá: saindoux rouge assaisonné au paprika doux.",
+                            it: "Zurrapa: maiale sfilacciato cotto nello strutto. Colorá: strutto rosso condito con paprica dolce."
+                        }
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Carne Mechada tradicional", en: "Toast with Traditional Pulled Pork", fr: "Tartine au Porc Effiloché Froid", it: "Bruschetta con Carne Sfilacciata Tradizionale" },
+                        prices: [2.90, 3.90, 4.20, 4.30]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Queso Viejo", en: "Toast with Aged Fine Cheese", fr: "Tartine au Fromage Vieux", it: "Bruschetta con Formaggio Stagionato" },
+                        prices: [2.90, 3.90, 3.70, 3.80]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Tortilla de Patatas Casera", en: "Toast with Homemade Spanish Potato Omelette", fr: "Tartine à l'Omelette de Pomme de Terre", it: "Bruschetta con Frittata di Patate Casalinga" },
+                        prices: [2.90, 3.90, 4.20, 4.30]
+                    },
+                    {
+                        type: "bread",
+                        name: { es: "Tostadas con Jamón Ibérico", en: "Toast with Iberian Cured Ham", fr: "Tartine au Jambon Ibérique", it: "Bruschetta con Prosciutto Iberico" },
+                        prices: [2.90, 3.90, 4.20, 3.80]
+                    }
+                ]
+            },
+            meriendas: {
+                title: { es: "Recomendaciones de Merienda & Dulces", en: "Snack Recommendations & Pastries", fr: "Goûter Recommandé & Sucreries", it: "Merenda Consigliata & Dolci" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Churros con chocolate (Recomendación)", en: "Churros with chocolate (Recommended)", fr: "Churros au chocolat (Recommandé)", it: "Churros con cioccolata (Consigliato)" },
+                        price: 3.50,
+                        desc: {
+                            es: "Masa frita tradicional andaluza crujiente servida con chocolate espeso y caliente.",
+                            en: "Crispy Andalusian fried dough served with thick hot chocolate.",
+                            fr: "Pâte frite andalouse croustillante servie avec un chocolat chaud épais.",
+                            it: "Frittella andalusa croccante servita con cioccolata calda densa."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Rosco de Azúcar", en: "Sugar Donut", fr: "Beignet au Sucre", it: "Ciambella di Zucchero" },
+                        price: 1.20
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Bizcocho de la Casa", en: "Homemade Sponge Cake", fr: "Génoise Maison", it: "Pan di Spagna della Casa" },
+                        price: 1.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Galleta Frita", en: "Traditional Fried Cookie", fr: "Biscuit Frit Traditionnel", it: "Biscotto Fritto Tradizionale" },
+                        price: 1.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Borrachuelo", en: "Liquor-infused Andalusian Pastry", fr: "Borrachuelo (Pâtisserie à l'Anis)", it: "Borrachuelo (Dolce all'Anice)" },
+                        price: 1.60
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Pestiño", en: "Honey-glazed Andalusian Pastry", fr: "Pestiño Traditionnel au Miel", it: "Pestiño Tradizionale al Miele" },
+                        price: 1.00,
+                        desc: {
+                            es: "Dulce andaluz de masa frita fina con ajonjolí y aroma de anís, bañado en miel natural.",
+                            en: "Crispy fried sweet dough coated in honey and spiced with aniseed.",
+                            fr: "Pâtisserie frite enrobée de miel et parfumée à l'anis.",
+                            it: "Dolce fritto ricoperto di miele andaluso e aromatizzato all'anice."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Torrija (Solo en Semana Santa)", en: "Torrija (Only during Holy Week)", fr: "Torrija (Uniquement pendant la Semaine Sainte)", it: "Torrija (Solo durante la Settimana Santa)" },
+                        price: 1.20,
+                        desc: {
+                            es: "Postre tradicional de pan empapado en leche, frito en huevo y bañado en miel o azúcar.",
+                            en: "Andalusian sweet French toast style dessert, soaked in spiced milk, fried and honey-coated.",
+                            fr: "Pain perdu traditionnel andalou frit et imbibé de miel, servi à Pâques.",
+                            it: "Dolce pasquale andaluso di pane bagnato nel latte, fritto e dorato con miele."
+                        }
+                    }
+                ]
+            },
+            chacinas: {
+                title: { es: "Chacinas 100% Ibéricas", en: "100% Iberian Cured Meats", fr: "Charcuterie 100% Ibérique", it: "Salumi 100% Iberici" },
+                items: [
+                    {
+                        type: "special_plato_only",
+                        name: { es: "Chacina Variada (Tabla)", en: "Assorted 100% Iberian Platter", fr: "Planche de Charcuterie Ibérique Mixte", it: "Tagliere di Salumi Misti 100% Iberici" },
+                        price: 30.00
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Lomito 100% Ibérico", en: "Preserved Loin Steak (Lomito)", fr: "Noix de Longe Ibérique (Lomito)", it: "Lomito Iberico" },
+                        prices: [4.50, 12.50, 25.00],
+                        desc: {
+                            es: "Corte noble de presa ibérica curada. Extraordinariamente jugoso y veteado.",
+                            en: "Precious cured cut from shoulder blade, highly marbled and juicy.",
+                            fr: "Morceau noble séché, très persillé et incroyablement tendre.",
+                            it: "Pregiato salume di spalla stagionata, straordinariamente tenero."
+                        }
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Jamón Ibérico de Bellota", en: "Acorn-fed Iberian Cured Ham", fr: "Jambon Ibérique de Bellota", it: "Prosciutto Iberico di Ghianda" },
+                        prices: [4.50, 12.50, 25.00]
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Caña de Lomo Ibérica", en: "Cured Iberian Pork Loin", fr: "Longe de Porc Ibérique Séchée", it: "Lombo di Maiale Iberico Stagionato" },
+                        prices: [4.50, 12.50, 25.00]
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Chorizo Ibérico", en: "Iberian Chorizo (Spiced Sausage)", fr: "Chorizo Ibérique", it: "Chorizo Iberico" },
+                        prices: [4.00, 8.00, 16.00]
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Salchichón Ibérico", en: "Iberian Salami-style Sausage", fr: "Salchichon Ibérique", it: "Salchichon Iberico" },
+                        prices: [4.00, 8.00, 16.00]
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Morcón Ibérico", en: "Morcon (Marinated Iberian Sausage)", fr: "Morcon Ibérique", it: "Morcon Iberico" },
+                        prices: [4.00, 8.00, 16.00],
+                        desc: {
+                            es: "Embutido similar al chorizo pero elaborado con carnes magras de primera picadas a cuchillo.",
+                            en: "Similar to chorizo but made of high-quality hand-cut meat and cured in wider casing.",
+                            fr: "Charcuterie proche du chorizo mais composée de viandes nobles hachées grossièrement.",
+                            it: "Simile al chorizo ma preparato con tagli magri scelti e tagliati a mano."
+                        }
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Morcilla Serrana de la casa", en: "House Cured Mountain Black Pudding", fr: "Boudin Noir de Montagne Maison", it: "Sanguinaccio di Montagna della Casa" },
+                        prices: [4.00, 8.00, 16.00],
+                        desc: {
+                            es: "Morcilla curada típica de la sierra, condimentada con especias locales andaluzas.",
+                            en: "Cured black pudding from the local hills, seasoned with traditional spices.",
+                            fr: "Boudin noir séché de la montagne andalouse, parfumé à l'ancienne.",
+                            it: "Sanguinaccio stagionato delle montagne andaluse, ricco di spezie locali."
+                        }
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Carne Mechada tradicional", en: "Traditional Roast Pork Loin", fr: "Rôti de Porc Andalou Tranché", it: "Arrosto di Lonza di Maiale all'Andalusa" },
+                        prices: [4.00, 8.00, 16.00],
+                        desc: {
+                            es: "Lomo de cerdo horneado lentamente en manteca y ajo. Servido frío en finas lonchas.",
+                            en: "Slow-baked pork loin cooked in lard and garlic, served cold in thin slices.",
+                            fr: "Rôti de porc cuit lentement au saindoux et ail, tranché fin et servi froid.",
+                            it: "Lonza di maiale cotta a fuoco lento nello strutto, servita fredda e affettata sottile."
+                        }
+                    },
+                    {
+                        type: "triple",
+                        name: { es: "Queso de Oveja Curado", en: "Cured Sheep Cheese", fr: "Fromage de Brebis Affiné", it: "Formaggio di Pecora Stagionato" },
+                        prices: [4.00, 8.00, 16.00]
+                    },
+                    {
+                        type: "single_tapa_only",
+                        name: { es: "Rulo de Cabra", en: "Goat Cheese Roll", fr: "Bûche de Chèvre", it: "Formaggio di Capra a Tronchetto" },
+                        price: 8.00
+                    }
+                ]
+            },
+            tapas: {
+                title: { es: "Especialidades Frías & Raciones", en: "Cold Specialties & Portions", fr: "Spécialités Froides & Portions", it: "Specialità Fredde & Antipasti" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Aceitunas de la Tierra", en: "Local Seasoned Olives", fr: "Olives Vertes Assaisonnées", it: "Olive Condite Locali" },
+                        price: 2.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Gildas (Unidad)", en: "Gilda Skewer (Olive, Pepper & Anchovy)", fr: "Brochette Gilda (Olive, Piment, Anchois)", it: "Spiedino Gilda (Oliva, Peperoncino, Acciuga)" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Chicharrones de Cádiz crujientes", en: "Crispy Pork Rinds (Cádiz style)", fr: "Chicharrones Croustillants (Cádiz)", it: "Chicharrones Croccanti (Stile Cadice)" },
+                        price: 3.80,
+                        desc: {
+                            es: "Tocino magro confitado en su propia grasa con ajo y limón, servido frío en finas láminas.",
+                            en: "Iberian pork belly slow-cooked in fat, sliced paper-thin and finished with lemon.",
+                            fr: "Poitrine de porc confite au saindoux, coupée ultrafine et parfumée au citron.",
+                            it: "Pancetta di maiale cotta nello strutto, affettata sottile e guarnita con limone."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Gambas Cocidas (16 Unidades)", en: "Boiled Prawns (16 units)", fr: "Crevettes Roses Cuites (16 pièces)", it: "Gamberetti Bolliti (16 pezzi)" },
+                        price: 18.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Mejillones en Escabeche", en: "Pickled Mussels", fr: "Moules en Escabèche", it: "Cozze in Scabeccio" },
+                        price: 6.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Anchoas del Cantábrico (Unidad)", en: "Premium Cantabrian Anchovy (Single)", fr: "Anchois de Cantabrie (Pièce)", it: "Acciughe del Cantabrico (Singolo)" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Berberechos finos", en: "Fine Cockles", fr: "Coques de Mer", it: "Cuori di Mare" },
+                        price: 9.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Navajas al natural", en: "Razor Clams", fr: "Couteaux de Mer au naturel", it: "Cannolicchi al naturale" },
+                        price: 9.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tosta de Sardina con Tomate (Unidad)", en: "Toasted Sardine with Tomato (Single)", fr: "Tartine de Sardine à la Tomate", it: "Bruschetta con Sardina e Pomodoro" },
+                        price: 3.00,
+                        desc: {
+                            es: "Sardina limpia de primera calidad marinada, dispuesta sobre crujiente pan con base de tomate natural.",
+                            en: "Marinated premium sardine served on toasted bread with freshly grated tomato.",
+                            fr: "Sardine marinée de première qualité posée sur du pain croustillant à la tomate.",
+                            it: "Sardina marinata di alta qualità servita su pane tostato al pomodoro fresco."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tomate Aliñado con Piparra", en: "Tomato Salad with Basque Pepper", fr: "Salade de Tomates au Piment Doux", it: "Insalata di Pomodoro con Peperoncino" },
+                        price: 10.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tomate Aliñado con Melva", en: "Tomato Salad with Frigate Mackerel", fr: "Salade de Tomates au Maquereau", it: "Insalata di Pomodoro con Filetti di Melva" },
+                        price: 14.00,
+                        desc: {
+                            es: "Melva: pescado de la familia del atún, de textura muy suave y conservado en aceite fino.",
+                            en: "Melva: bullet tuna, canned in olive oil, much richer than normal tuna.",
+                            fr: "Melva: thon d'Andalousie très fin et tendre conservé à l'huile.",
+                            it: "Melva: pregiato filetto di tonno andaluso sott'olio dal sapore rotondo."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tortilla de Patatas Casera (Por porción)", en: "Homemade Spanish Potato Omelette (By slice)", fr: "Omelette de Pommes de Terre Maison (Part)", it: "Frittata di Patate Casalinga (Fetta)" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Gazpacho Andaluz", en: "Cold Andalusian Gazpacho Soup", fr: "Gazpacho Andalou", it: "Gazpacho Andaluso" },
+                        price: 3.00,
+                        desc: {
+                            es: "Sopa fría y refrescante de tomate, pimiento, pepino, ajo, aceite de oliva virgen extra y vinagre.",
+                            en: "Traditional cold liquid salad of ripe tomatoes, cucumber, bell pepper, garlic, and vinegar.",
+                            fr: "Soupe froide andalouse classique à base de tomates fraîches, concombres et huile d'olive.",
+                            it: "Celebre zuppa fredda andalusa con pomodoro, cetriolo, aglio, olio e aceto."
+                        }
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Ensaladilla de la Casa", en: "Homemade Potato Salad", fr: "Salade de Pommes de Terre Maison", it: "Insalata russa della Casa" },
+                        prices: [3.50, 10.00]
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Pimiento con Melva", en: "Fried Pepper with Frigate Mackerel", fr: "Poivron avec Maquereau", it: "Peperone fritto con Filetti di Melva" },
+                        prices: [4.00, 10.00]
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Patatas Aliñadas de la casa", en: "Andalusian Seasoned Potatoes", fr: "Pommes de Terre Marinées", it: "Patate Condite all'Andalusa" },
+                        prices: [3.50, 10.00],
+                        desc: {
+                            es: "Patatas cocidas con huevo duro, aliñadas en caliente con vinagre de Jerez, cebolleta fresca y aceite de oliva (sin perejil).",
+                            en: "Boiled potatoes dressed with boiled egg, sherry vinegar, olive oil and scallions (no parsley).",
+                            fr: "Pommes de terre marinées à l'huile, vinaigre, oignon nouveau et œuf dur (sans persil).",
+                            it: "Patate bollite condite con uovo sodo, aceto di Jerez, olio d'oliva e cipollotto (senza prezzemolo)."
+                        }
+                    }
+                ]
+            },
+            montaditos: {
+                title: { es: "Montaditos Calientes (Todos a 5,00 €)", en: "Warm Montaditos (All at €5.00)", fr: "Montaditos Chauds (Tous à 5,00 €)", it: "Panini Caldi Montaditos (Tutti a 5,00 €)" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Piripi (Lomo, tomate, bacon, queso y alioli)", en: "Piripi (Pork loin, tomato, bacon, cheese, garlic-mayo)", fr: "Piripi (Porc, tomate, bacon, fromage, sauce aïoli)", it: "Piripi (Maiale, pomodoro, bacon, formaggio, salsa aioli)" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Pringá Casera (Carne de puchero desmenuzada)", en: "Pringá (Slow-cooked shredded stewed meats)", fr: "Pringá (Viandes effilochées du pot-au-feu mijotées)", it: "Pringá (Trito caldo di carni stufate dal coccio)" },
+                        price: 5.00,
+                        desc: {
+                            es: "Jugosa mezcla de carne de cerdo, ternera, tocino y morcilla cocinados a fuego lento en cocido tradicional.",
+                            en: "Savory spreadable mixture of beef, pork, and sausages slow-cooked in Andalusian stew.",
+                            fr: "Mélange onctueux de porc, bœuf et boudin noir issus du pot-au-feu traditionnel.",
+                            it: "Un delizioso trito spalmabile di carne bovina, suina e lardo stufato a lungo."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Pimiento con Melva", en: "Fried Pepper with Frigate Mackerel", fr: "Poivron Doux au Thon Melva", it: "Peperone fritto con Filetti di Melva" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Gambas con Ali-oli", en: "Prawns with garlic mayo", fr: "Crevettes sauce aïoli", it: "Gamberetti con salsa aioli" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Chacina Ibérica de Bellota (Variedad a elegir)", en: "Premium Iberian Ham/Sausage (Choose option)", fr: "Charcuterie Ibérique de Bellota (Variété au choix)", it: "Salume Iberico a scelta" },
+                        price: 5.00,
+                        detail: {
+                            es: "Opciones: Jamón Ibérico, Caña de Lomo, Lomito, Chorizo, Salchichón o Morcón",
+                            en: "Options: Iberian Ham, Cured Loin, Lomito, Chorizo, Salchichon, or Morcon",
+                            fr: "Options: Jambon Ibérique, Longe, Lomito, Chorizo, Salchichon, ou Morcon",
+                            it: "Opzioni: Prosciutto Iberico, Lonza, Lomito, Chorizo, Salchichon, o Morcon"
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Carne Mechada caliente", en: "Warm Pulled Pork", fr: "Rôti de Porc Effiloché Chaud", it: "Panino con Carne Sfilacciata Calda" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Queso de Oveja", en: "Fine Sheep Cheese", fr: "Fromage de brebis", it: "Formaggio di pecora" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tortilla de Patatas Casera", en: "Homemade Spanish Potato Omelette", fr: "Omelette de Pommes de Terre Maison", it: "Frittata di Patate Casalinga" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Serranito (Lomo, Jamón Ibérico y Pimiento)", en: "Serranito (Pork loin, Iberian ham, green pepper)", fr: "Serranito (Porc, jambon ibérique, poivron vert)", it: "Serranito (Lonza, prosciutto iberico, peperone fritto)" },
+                        price: 5.00,
+                        desc: {
+                            es: "Sándwich estrella de Sevilla con filete de lomo, jamón ibérico premium y un pimiento verde frito.",
+                            en: "Seville's signature sandwich with pork loin, cured ham and a whole sweet fried pepper.",
+                            fr: "Le sandwich traditionnel de Séville garni de porc, jambon ibérique et poivron vert.",
+                            it: "Il re dei panini andalusi, con tenero lombo, prosciutto iberico e peperone fritto."
+                        }
+                    }
+                ]
+            },
+            guisos: {
+                title: { es: "Guisos Tradicionales de la Abuela", en: "Grandma's Homemade Stews", fr: "Ragoûts Traditionnels Maison", it: "Stufati della Nonna" },
+                items: [
+                    {
+                        type: "double",
+                        name: { es: "Arroz", en: "Daily Spanish Rice", fr: "Riz du Jour Maison", it: "Riso del Giorno" },
+                        prices: [5.00, 12.00]
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Espinacas con Garbanzos cocidos", en: "Spinach with Boiled Chickpeas", fr: "Épinards aux Pois Chiches", it: "Spinaci saltati con Ceci" },
+                        prices: [4.50, 14.00],
+                        desc: {
+                            es: "Espinacas frescas guisadas con comino, pimentón, ajo frito y garbanzos tiernos cocidos (no fritos).",
+                            en: "Spinach cooked with garlic, paprika, cumin, and tender boiled chickpeas (not fried).",
+                            fr: "Épinards mijotés au cumin, piment doux et pois chiches bouillis tendres (pas frits).",
+                            it: "Spinaci cotti con aglio, paprica, cumino e ceci teneri lessati (non fritti)."
+                        }
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Pisto Andaluz casero (con berenjena)", en: "Andalusian Ratatouille (with eggplant)", fr: "Ratatouille Andalouse (à l'aubergine)", it: "Ratatouille Andalusa (con melanzane)" },
+                        prices: [4.50, 14.00],
+                        desc: {
+                            es: "Delicioso sofrito de calabacín, tomate, cebolla, pimientos y base de berenjena.",
+                            en: "Slow-stewed summer vegetables cooked with sweet tomatoes and eggplant base.",
+                            fr: "Ragoût de légumes du soleil confits avec une délicieuse base d'aubergine.",
+                            it: "Zucchine, pomodoro fresco e cipolla stufati con una base saporita di melanzane."
+                        }
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Carrillada en salsa ibérica", en: "Braised Pork Cheeks", fr: "Joues de Porc Mijotées", it: "Guancia di Maiale in umido" },
+                        prices: [5.50, 16.00],
+                        desc: {
+                            es: "Carne de mejilla de cerdo extremadamente tierna guisada al vino tinto de la tierra.",
+                            en: "Melt-in-your-mouth pork cheeks slow-cooked in rich red wine sauce.",
+                            fr: "Joues de porc ibérique confites longuement à la sauce au vin rouge.",
+                            it: "Taglio di maiale morbidissimo stufato lentamente con verdure e vino rosso."
+                        }
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Albóndigas de la Casa", en: "Homemade Meatballs in sauce", fr: "Boulettes de Viande Maison", it: "Polpette della Casa in umido" },
+                        prices: [5.50, 16.00]
+                    },
+                    {
+                        type: "double",
+                        name: { es: "Caracoles / Cabrillas (Temporada)", en: "Snail specialty (Seasonal)", fr: "Escargots en sauce (Saison)", it: "Lumache in umido (Stagionale)" },
+                        prices: [4.00, 10.00],
+                        desc: {
+                            es: "Especialidad primaveral. Caracoles finos en caldo o cabrillas sabrosas en salsa espesa.",
+                            en: "Spring traditional delicacy. Small snails in herb broth or larger ones in rich almond sauce.",
+                            fr: "Plat de printemps. Escargots en bouillon d'herbes ou sauce riche aux amandes.",
+                            it: "Lumache servite in brodo speziato d'erbe andaluse o in salsa ricca."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Vaso de Caldo de Caracoles", en: "Cup of Snail Seasoned Broth", fr: "Tasse de Bouillon d'Escargots Assaisonné", it: "Bicchiere di Brodo Speziato di Lumache" },
+                        price: 2.00,
+                        desc: {
+                            es: "Vaso caliente del aromático caldo especiado con el que se cocinan nuestros caracoles.",
+                            en: "Warm cup of the delicious spiced herbal broth used to cook our seasonal snails.",
+                            fr: "Bouillon d'herbes chaud et parfumé utilisé pour la cuisson des escargots.",
+                            it: "Brodo caldo profumato ed erbaceo, ricavato dalla cottura delle lumache."
+                        }
+                    }
+                ]
+            },
+            bebidas: {
+                title: { es: "Bodega & Refrescos", en: "Wine Cellar & Soft Drinks", fr: "Cave & Boissons", it: "Cantina & Bevande" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Refrescos (Coca-Cola, Coca-Cola Zero, Fanta, Tónica)", en: "Soft Drinks (Coke, Coke Zero, Fanta, Tonic)", fr: "Sodas (Coca, Coca-Cola Zero, Fanta, Tonic)", it: "Bibite (Coca-Cola, Coca-Cola Zero, Fanta, Tonica)" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Agua de Mesa", en: "Still Mineral Water", fr: "Eau Plate", it: "Acqua Naturale" },
+                        price: 2.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Agua con Gas", en: "Sparkling Mineral Water", fr: "Eau Gazeuse", it: "Acqua Frizzante" },
+                        price: 3.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Nestea / Aquarius", en: "Iced Tea / Aquarius Sport Drink", fr: "Nestea / Aquarius", it: "Nestea / Aquarius" },
+                        price: 3.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Cerveza Cortada", en: "Beer Cortado (Short glass)", fr: "Bière Cortado (Petit verre)", it: "Birra Piccola" },
+                        price: 2.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Cerveza Copa (Precio Único)", en: "Glass Cup Beer", fr: "Verre de Bière standard", it: "Birra in Calice" },
+                        price: 3.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Cerveza Grande / Copa Grande", en: "Large Beer Cup / Jar", fr: "Grand Verre de Bière", it: "Birra Grande" },
+                        price: 3.80
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Cerveza Clara", en: "Shandy / Clara Beer (Beer & Lemon)", fr: "Bière Panachée", it: "Birra con Gazzosa/Limone" },
+                        prices: [2.00, 3.80]
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Cerveza Sin Gluten (Botella)", en: "Gluten-Free Bottled Beer", fr: "Bière en bouteille Sans Gluten", it: "Birra Senza Glutine in bottiglia" },
+                        price: 3.80
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Heineken '00 (Sin alcohol)", en: "Heineken '00 (Non-alcoholic)", fr: "Heineken '00 (Sans alcool)", it: "Heineken '00 (Analcolica)" },
+                        price: 3.80
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Vermuth de Jerez", en: "Sherry Vermouth", fr: "Vermouth de Sherry", it: "Vermouth di Sherry" },
+                        price: 3.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Tinto de Verano (Copa)", en: "Tinto de Verano (Red wine & Lemon soda)", fr: "Tinto de Verano (Verre)", it: "Tinto de Verano (Bicchiere)" },
+                        price: 2.50
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Sangría", en: "Sangria (Wine cocktail)", fr: "Sangria", it: "Sangria" },
+                        prices: [3.50, 16.00],
+                        detail: { es: "Copa / Jarra", en: "Glass / Pitcher", fr: "Verre / Carafe", it: "Bicchiere / Caraffa" }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Vino de Naranja", en: "Sweet Orange Wine", fr: "Vin Doux à l'Orange", it: "Vino aromatizzato all'Arancia" },
+                        price: 3.50,
+                        desc: {
+                            es: "Vino aromatizado andaluz con cáscaras de naranja amarga sevillana.",
+                            en: "Traditional sweet wine macerated with Seville bitter orange peels.",
+                            fr: "Vin doux d'Huelva macéré avec des écorces d'oranges amères.",
+                            it: "Vino dolce andaluso invecchiato con scorze di arance amare."
+                        }
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Vino Blanco (Copa / Botella)", en: "White Wine (Glass / Bottle)", fr: "Vin Blanc (Verre / Bouteille)", it: "Vino Bianco (Calice / Bottiglia)" },
+                        prices: [3.80, 22.00]
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Vino Tinto (Copa / Botella)", en: "Red Wine (Glass / Bottle)", fr: "Vin Rouge (Verre / Bouteille)", it: "Vino Rosso (Calice / Bottiglia)" },
+                        prices: [3.80, 24.00]
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Vino Pedro Ximénez", en: "Sweet Pedro Ximénez Sherry", fr: "Vin Doux Pedro Ximénez", it: "Vino Pedro Ximénez" },
+                        price: 5.00
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Chupito", en: "Shot", fr: "Shooter", it: "Chupito" },
+                        prices: [3.00, 3.50],
+                        detail: { es: "Normal / Premium", en: "Regular / Premium", fr: "Normal / Premium", it: "Normale / Premium" }
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Manzanilla de Sanlúcar", en: "Manzanilla Sherry Wine", fr: "Manzanilla (Vin de Sherry Sec)", it: "Vino Manzanilla" },
+                        prices: [2.80, 22.00],
+                        desc: {
+                            es: "Vino blanco extremadamente seco y ligero, criado en Sanlúcar de Barrameda.",
+                            en: "Very dry sherry wine aged under flor yeast in costal Sanlúcar.",
+                            fr: "Vin de Xérès blanc sec et délicat élevé près de l'océan.",
+                            it: "Sherry bianco secco e salino, maturato in Sanlúcar de Barrameda."
+                        }
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Rebujito", en: "Rebujito (Sherry with lime soda)", fr: "Rebujito (Sherry et Limonade)", it: "Rebujito (Aperitivo tipico andaluso)" },
+                        prices: [3.50, 16.00],
+                        detail: { es: "Copa / Jarra", en: "Glass / Pitcher", fr: "Verre / Carafe", it: "Bicchiere / Caraffa" },
+                        desc: {
+                            es: "Cóctel refrescante andaluz de vino fino/manzanilla, refresco de lima, hielo y hierbabuena fresca.",
+                            en: "Iconic Andalusian cocktail blending Manzanilla sherry, lemon-lime soda, ice, and fresh mint.",
+                            fr: "Mélange festif de vin de Xérès sec et de limonade rafraîchissante à la menthe.",
+                            it: "Fresco long drink andaluso con Manzanilla, gassosa al limone, ghiaccio e menta."
+                        }
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Tío Pepe Fino Jerez", en: "Tío Pepe Fino Dry Sherry", fr: "Vin Fin Sec Tío Pepe", it: "Vino Secco Tío Pepe" },
+                        prices: [2.80, 24.00],
+                        desc: {
+                            es: "Vino blanco seco, ideal para acompañar con finas chacinas ibéricas.",
+                            en: "Dry sherry, crisp and almond-toned, perfect alongside Iberian ham.",
+                            fr: "Vin blanc sec de Jerez, vif et parfait en accord avec la charcuterie.",
+                            it: "Famoso sherry secco di Jerez, ottimo compagno di salumi saporiti."
+                        }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Baileys", en: "Baileys Cream Liquor", fr: "Baileys", it: "Liquore Baileys" },
+                        price: 6.00
+                    },
+                    {
+                        type: "double_simple",
+                        name: { es: "Cava", en: "Spanish Sparkling Wine (Cava)", fr: "Cava (Champagne Espagnol)", it: "Spumante Cava" },
+                        prices: [12.00, 27.00],
+                        detail: { es: "Copa / Botella", en: "Glass / Bottle", fr: "Verre / Bouteille", it: "Calice / Bottiglia" }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Aperol Spritz", en: "Aperol Spritz", fr: "Aperol Spritz", it: "Aperol Spritz" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Miura", en: "Miura Cherry Liqueur", fr: "Miura", it: "Miura Liquore" },
+                        price: 5.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Canasta Sherry", en: "Canasta Cream Sherry", fr: "Canasta Cream Sherry", it: "Canasta Cream Sherry" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Alfonso Oloroso", en: "Alfonso Oloroso Sherry", fr: "Alfonso Oloroso Sherry", it: "Alfonso Oloroso Sherry" },
+                        price: 2.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Oloroso", en: "Oloroso Medium Sherry", fr: "Oloroso Medium Sherry", it: "Oloroso Medium Sherry" },
+                        price: 3.50
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Pacharán", en: "Pacharan Blackthorn Spirit", fr: "Pacharán Liqueur d'Anis", it: "Pacharán Liquore" },
+                        price: 4.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Red Bull (Consultar disponibilidad)", en: "Red Bull (Check availability)", fr: "Red Bull (Vérifier disponibilité)", it: "Red Bull (Verificare disponibilità)" },
+                        price: 4.00,
+                        detail: { es: "Sujeto a disponibilidad", en: "Subject to stock", fr: "Sujet à stock", it: "Soggetto a disponibilità" }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Brandy Cardenal Mendoza", en: "Cardenal Mendoza Premium Brandy", fr: "Brandy Cardenal Mendoza", it: "Brandy Cardenal Mendoza" },
+                        price: 16.00
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Moscatel", en: "Sweet Muscat Wine", fr: "Vin Doux Muscat", it: "Vino Moscato" },
+                        price: 2.50
+                    }
+                ]
+            },
+            combinados: {
+                title: { es: "Copas & Combinados", en: "Long Drinks", fr: "Long Drinks & Alcools", it: "Superalcolici & Drink" },
+                items: [
+                    {
+                        type: "simple",
+                        name: { es: "Combinados / Cubatas (Marcas Estándar)", en: "Standard Long Drinks / Highballs", fr: "Combinés / Cubatas Classiques", it: "Drink / Combinati Classici" },
+                        price: 8.00,
+                        detail: { es: "Ron, Ginebra, Whisky estándar + refresco", en: "Standard rum, gin, whisky + soda", fr: "Rhum, gin, whisky classique + soda", it: "Rum, gin, whisky base + bibita" }
+                    },
+                    {
+                        type: "simple",
+                        name: { es: "Combinados Premium (Marcas Selección)", en: "Premium Long Drinks / Spirits", fr: "Combinés Premium", it: "Combinati / Drink Premium" },
+                        price: 10.00,
+                        detail: {
+                            es: "Marcas: Rives Especial, Black Label, Exótica, Hendrick's, Bulldog, Brockman's, Mombasa, Skully Gin, Martin Miller's, Bombay Saphire, Four Roses, etc.",
+                            en: "Premium spirits: Rives Especial, Black Label, Exotica, Hendricks, Bulldog, Brockmans, Mombasa, Skully, Martin Millers, Bombay, Four Roses.",
+                            fr: "Marques: Rives Especial, Black Label, Exotica, Hendricks, Bulldog, Brockmans, Mombasa, Skully, Martin Millers, Bombay, Four Roses.",
+                            it: "Marchi: Rives Especial, Black Label, Exotica, Hendricks, Bulldog, Brockmans, Mombasa, Skully, Martin Millers, Bombay, Four Roses."
+                        }
+                    }
+                ]
+            }
+        };
+
+        // Cambiar Idioma dinámicamente
+        function changeLanguage(langCode) {
+            currentLang = langCode;
+
+            // Actualizar botones de idioma activos
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-800', 'text-white');
+                btn.classList.add('text-neutral-400');
+            });
+            document.getElementById(`btn-${langCode}`).classList.add('bg-emerald-800', 'text-white');
+            document.getElementById(`btn-${langCode}`).classList.remove('text-neutral-400');
+
+            // Actualizar textos fijos
+            document.getElementById('header-subtitle').innerText = staticTranslations[currentLang].subtitle;
+            document.getElementById('header-slogan').innerText = staticTranslations[currentLang].slogan;
+            document.getElementById('searchInput').placeholder = staticTranslations[currentLang].searchPlaceholder;
+            document.getElementById('label-iva').innerText = staticTranslations[currentLang].labelIva;
+            document.getElementById('label-allergen').innerText = staticTranslations[currentLang].labelAllergen;
+            document.getElementById('footer-hours').innerText = staticTranslations[currentLang].footerHours;
+
+            // Actualizar textos de categorías
+            document.getElementById('cat-all').innerText = staticTranslations[currentLang].cats.all;
+            document.getElementById('cat-desayunos').innerText = staticTranslations[currentLang].cats.desayunos;
+            document.getElementById('cat-meriendas').innerText = staticTranslations[currentLang].cats.meriendas;
+            document.getElementById('cat-chacinas').innerText = staticTranslations[currentLang].cats.chacinas;
+            document.getElementById('cat-tapas').innerText = staticTranslations[currentLang].cats.tapas;
+            document.getElementById('cat-montaditos').innerText = staticTranslations[currentLang].cats.montaditos;
+            document.getElementById('cat-guisos').innerText = staticTranslations[currentLang].cats.guisos;
+            document.getElementById('cat-bebidas').innerText = staticTranslations[currentLang].cats.bebidas;
+
+            // Actualizar pack promocional
+            document.getElementById('pack-title').innerText = staticTranslations[currentLang].packTitle;
+            document.getElementById('pack-items').innerHTML = staticTranslations[currentLang].packItems;
+            document.getElementById('pack-slogan').innerText = staticTranslations[currentLang].packSlogan;
+
+            // Re-renderizar menú completo
+            renderMenu();
+        }
+
+        // Filtrado de categoría
+        function selectCategory(catId) {
+            activeCategory = catId;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-neutral-100', 'text-neutral-600');
+            });
+
+            const selectedBtn = document.getElementById(`cat-${catId}`);
+            selectedBtn.classList.add('bg-emerald-800', 'text-white', 'shadow-sm');
+            selectedBtn.classList.remove('bg-neutral-100', 'text-neutral-600');
+
+            // Mostrar u ocultar el banner promocional según categoría
+            const promoPack = document.getElementById('promoPackSection');
+            if (activeCategory === 'all' || activeCategory === 'desayunos') {
+                promoPack.classList.remove('hidden');
+            } else {
+                promoPack.classList.add('hidden');
+            }
+
+            renderMenu();
+        }
+
+        // Filtrar mediante input buscador
+        function filterItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.menu-item-block').forEach(itemBlock => {
+                const text = itemBlock.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    itemBlock.classList.remove('hidden');
+                } else {
+                    itemBlock.classList.add('hidden');
+                }
+            });
+        }
+
+        // Renderizar la carta de forma dinámica
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = '';
+
+            Object.entries(menuDatabase).forEach(([catKey, catData]) => {
+                // Filtrar por categoría activa
+                if (activeCategory !== 'all' && activeCategory !== catKey) {
+                    return;
+                }
+
+                // Crear contenedor de sección
+                const section = document.createElement('section');
+                section.className = "mb-10";
+
+                // Cabecera de la sección
+                const headerDiv = document.createElement('div');
+                headerDiv.className = "flex flex-col mb-6";
+                
+                let emoji = "🍽️";
+                if (catKey === 'desayunos') emoji = "🍳";
+                if (catKey === 'meriendas') emoji = "☕";
+                if (catKey === 'chacinas') emoji = "🥓";
+                if (catKey === 'tapas') emoji = "🍢";
+                if (catKey === 'montaditos') emoji = "🥖";
+                if (catKey === 'guisos') emoji = "🥘";
+                if (catKey === 'bebidas') emoji = "🍷";
+
+                headerDiv.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">${emoji}</span>
+                        <h2 class="text-xl font-bold text-emerald-950 uppercase tracking-wide border-b-2 border-emerald-800/40 pb-1 flex-1 serif">${catData.title[currentLang]}</h2>
+                    </div>
+                    ${catKey === 'chacinas' ? `<p class="text-[10px] text-amber-800 font-semibold uppercase tracking-wider mt-2">${staticTranslations[currentLang].chacinaSubtitle}</p>` : ''}
+                `;
+                section.appendChild(headerDiv);
+
+                // Grid para los platos
+                const itemsGrid = document.createElement('div');
+                itemsGrid.className = "grid grid-cols-1 gap-4";
+
+                catData.items.forEach(item => {
+                    const itemBlock = document.createElement('div');
+                    itemBlock.className = "menu-item-block bg-white p-4 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.03)] border border-neutral-100/80 hover:border-[#b79412]/30 transition-all duration-300";
+
+                    // Elementos comunes: Titulo, Descripción aclaratoria, Precio.
+                    let contentHTML = '';
+
+                    // Contenido dependiendo de la tipología de precio
+                    if (item.type === "simple") {
+                        contentHTML = `
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide flex-1">${item.name[currentLang]}</h3>
+                                <span class="font-extrabold text-emerald-900 text-base">${item.price.toFixed(2)} €</span>
+                            </div>
+                            ${item.detail ? `<p class="text-[10px] text-[#b79412] mt-1 font-semibold uppercase tracking-wider">${item.detail[currentLang]}</p>` : ''}
+                        `;
+                    } 
+                    else if (item.type === "special_plato_only") {
+                        contentHTML = `
+                            <div class="flex justify-between items-start gap-4">
+                                <div>
+                                    <h3 class="font-bold text-neutral-900 text-sm tracking-wide">${item.name[currentLang]}</h3>
+                                    <span class="text-[9px] bg-amber-50 text-[#b79412] border border-[#b79412]/20 rounded px-1.5 py-0.5 mt-1 inline-block uppercase font-bold tracking-wider">${staticTranslations[currentLang].plato} (100 gr)</span>
+                                </div>
+                                <span class="font-extrabold text-emerald-900 text-base">${item.price.toFixed(2)} €</span>
+                            </div>
+                        `;
+                    }
+                    else if (item.type === "single_tapa_only") {
+                        contentHTML = `
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide flex-1">${item.name[currentLang]}</h3>
+                                <div class="text-right whitespace-nowrap">
+                                    <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider mr-2">${staticTranslations[currentLang].tapa}</span>
+                                    <span class="font-extrabold text-emerald-900 text-base">${item.price.toFixed(2)} €</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    else if (item.type === "double_simple") {
+                        contentHTML = `
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide flex-1">${item.name[currentLang]}</h3>
+                                <div class="text-right whitespace-nowrap">
+                                    <span class="font-extrabold text-emerald-900 text-base">${item.prices[0].toFixed(2)} €</span>
+                                    <span class="text-neutral-300 mx-1.5">|</span>
+                                    <span class="font-extrabold text-emerald-900 text-base">${item.prices[1].toFixed(2)} €</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-neutral-400 mt-1 italic">${item.detail ? item.detail[currentLang] : 'Copa / Botella (Glass / Bottle)'}</p>
+                        `;
+                    }
+                    else if (item.type === "triple") {
+                        contentHTML = `
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide">${item.name[currentLang]}</h3>
+                                <div class="flex justify-between items-center bg-neutral-50/70 p-2 rounded-xl text-xs mt-1 border border-neutral-100">
+                                    <div class="text-center flex-1">
+                                        <span class="block text-[10px] text-neutral-400 font-bold uppercase tracking-wider">${staticTranslations[currentLang].tapa}</span>
+                                        <span class="font-extrabold text-emerald-950">${item.prices[0].toFixed(2)} €</span>
+                                    </div>
+                                    <div class="h-6 w-[1px] bg-neutral-200"></div>
+                                    <div class="text-center flex-1">
+                                        <span class="block text-[10px] text-neutral-400 font-bold uppercase tracking-wider">${staticTranslations[currentLang].media}</span>
+                                        <span class="font-extrabold text-emerald-950">${item.prices[1].toFixed(2)} €</span>
+                                    </div>
+                                    <div class="h-6 w-[1px] bg-neutral-200"></div>
+                                    <div class="text-center flex-1">
+                                        <span class="block text-[10px] text-neutral-400 font-bold uppercase tracking-wider">${staticTranslations[currentLang].plato}</span>
+                                        <span class="font-extrabold text-emerald-950">${item.prices[2].toFixed(2)} €</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    else if (item.type === "double") {
+                        contentHTML = `
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide">${item.name[currentLang]}</h3>
+                                <div class="flex justify-between items-center bg-neutral-50/70 p-2 rounded-xl text-xs mt-1 border border-neutral-100">
+                                    <div class="text-center flex-1">
+                                        <span class="block text-[10px] text-neutral-400 font-bold uppercase tracking-wider">${staticTranslations[currentLang].tapa}</span>
+                                        <span class="font-extrabold text-emerald-950">${item.prices[0].toFixed(2)} €</span>
+                                    </div>
+                                    <div class="h-6 w-[1px] bg-neutral-200"></div>
+                                    <div class="text-center flex-1">
+                                        <span class="block text-[10px] text-neutral-400 font-bold uppercase tracking-wider">${staticTranslations[currentLang].plato}</span>
+                                        <span class="font-extrabold text-emerald-950">${item.prices[1].toFixed(2)} €</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    else if (item.type === "bread") {
+                        contentHTML = `
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-bold text-neutral-900 text-sm tracking-wide">${item.name[currentLang]}</h3>
+                                <p class="text-[10px] text-[#b79412] font-semibold uppercase tracking-wider">${staticTranslations[currentLang].molletes}</p>
+                                <div class="grid grid-cols-4 gap-1 text-center bg-neutral-50/70 p-2 rounded-xl text-[11px] border border-neutral-100">
+                                    <div>
+                                        <span class="block text-[9px] text-neutral-400 font-bold uppercase">${staticTranslations[currentLang].mediaP}</span>
+                                        <span class="font-bold text-neutral-800">${item.prices[0].toFixed(2)} €</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[9px] text-neutral-400 font-bold uppercase">${staticTranslations[currentLang].enteraP}</span>
+                                        <span class="font-bold text-neutral-800">${item.prices[1].toFixed(2)} €</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[9px] text-neutral-400 font-bold uppercase">${staticTranslations[currentLang].semillaP}</span>
+                                        <span class="font-bold text-neutral-800">${item.prices[2].toFixed(2)} €</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[9px] text-neutral-400 font-bold uppercase">${staticTranslations[currentLang].croissantP}</span>
+                                        <span class="font-bold text-neutral-800">${item.prices[3].toFixed(2)} €</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // Inyectar descripción explicativa si existe
+                    if (item.desc && item.desc[currentLang]) {
+                        contentHTML += `
+                            <div class="mt-2.5 bg-neutral-50 p-2 rounded-lg border border-neutral-100 flex gap-1.5 items-start">
+                                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#b79412] shrink-0 mt-0.5"></i>
+                                <p class="text-[10px] text-neutral-500 leading-relaxed italic">${item.desc[currentLang]}</p>
+                            </div>
+                        `;
+                    }
+
+                    itemBlock.innerHTML = contentHTML;
+                    itemsGrid.appendChild(itemBlock);
+                });
+
+                section.appendChild(itemsGrid);
+                container.appendChild(section);
+            });
+
+            // Volver a iniciar iconos lucide en elementos renderizados
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
